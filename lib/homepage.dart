@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:fruit_salad_app/Providers/allProduct_provider.dart';
 import 'package:fruit_salad_app/basketlist.dart';
 import 'package:fruit_salad_app/favlist.dart';
-import 'package:fruit_salad_app/widgets/alliteamsCard.dart';
-import 'package:fruit_salad_app/widgets/favoriteButton.dart';
 import 'package:fruit_salad_app/widgets/iteamWidgetCard.dart';
-import  'package:fruit_salad_app/widgets/recomendedProduct.dart';
 import 'package:fruit_salad_app/widgets/tabberWidget.dart';
+import 'package:provider/provider.dart';
 
 class Homepage extends StatelessWidget {
- // final String username; required this.username
+  final String username;
 
-  const Homepage({super.key,});
+   const Homepage({super.key, required this.username});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,7 @@ class Homepage extends StatelessWidget {
             child: InkWell(
               onTap: () {
                 Navigator.push(context,
-                 MaterialPageRoute(builder: (context)=> FavListPage(favlist: favlist,)));
+                 MaterialPageRoute(builder: (context)=> FavListPage()));
               },
               child: Column(
                 children: [
@@ -48,7 +47,7 @@ class Homepage extends StatelessWidget {
               onTap: () {
                 Navigator.push(context,
                  MaterialPageRoute(builder:
-                  (context)=> MyBasketPage( basketList: basketList)
+                  (context)=> MyBasketPage()
                 ));
               },
               child: Column(
@@ -76,7 +75,7 @@ class Homepage extends StatelessWidget {
             width: size.width *0.8,
             child: RichText(text: TextSpan(
               style: TextStyle(fontSize: 20, color: Colors.black),
-              text: "Hello username",
+              text: "Hello $username",
               children: [
               
               TextSpan(text: " What fruit salad combo do you want today?",
@@ -142,21 +141,22 @@ class Homepage extends StatelessWidget {
       
           SizedBox(
             height: size.height * 0.25,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: products.length,
-              itemBuilder: (context,index){
-              return Padding(
-                padding: const EdgeInsets.only(left: 20),
-                child: IteamWidgetCard(
-                  index: index,
-                  name: products[index].name,
-                   image: products[index].image,
-                    price: products[index].price, 
-                    ),
+            child: Consumer<ProductProvider>(
+              builder: (context, productprovider, child) {
+                
+              return ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: productprovider.recommendedProducts.length,
+                itemBuilder: (context,index){
+                 final product = productprovider.recommendedProducts[index];
+                return Padding(
+                  padding: const EdgeInsets.only(left: 20),
+                  child: IteamWidgetCard(
+                    products: product),
+                );
+              }, 
               );
-            }, 
-            ),
+            } ),
           ),
       
           SizedBox(height: 10,),

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:fruit_salad_app/Providers/allProduct_provider.dart';
 import 'package:fruit_salad_app/widgets/alliteamsCard.dart';
+import 'package:provider/provider.dart';
 
 class TabBarIteam extends StatelessWidget {
 
-  AllProduct products ;
+  // AllProduct products ;
 
-   TabBarIteam({
+   const TabBarIteam({
     super.key,
-    required this.products
   });
 
   @override
@@ -15,19 +16,20 @@ class TabBarIteam extends StatelessWidget {
 
 final size = MediaQuery.of(context).size;
 
-    return SizedBox(
-     height: size.height * 0.18,
-      child: ListView.builder(
-       scrollDirection: Axis.horizontal,
-       itemCount: allProducts.length,
-       itemBuilder:(context, index) {
-       final product = products[index] ;
-        return Alliteams(
-         name: allProducts[index].name,
-         image: allProducts[index].image,
-         price:allProducts[index].price ,
-         index: index,);
-      },),
+    return Consumer<ProductProvider>(
+      builder: (context, productprovider, child) {
+        
+      return SizedBox(
+       height: size.height * 0.18,
+        child: ListView.builder(
+         scrollDirection: Axis.horizontal,
+         itemCount: productprovider.products.length,
+         itemBuilder:(context, index) {
+          final product = productprovider.products[index];
+          return Alliteams(product: product,);
+        },),
+      );
+      },
     );
   }
 }

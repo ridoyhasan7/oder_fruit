@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fruit_salad_app/authentication.dart';
 
 class Welcomepage extends StatelessWidget {
-   Welcomepage({super.key});
+   const Welcomepage({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  device_preview_plus: 
+  device_preview_plus:
+  provider: 
 
 dev_dependencies:
   flutter_test:

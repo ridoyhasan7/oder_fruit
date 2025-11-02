@@ -76,7 +76,7 @@ class AuthenticationPage extends StatelessWidget {
                         Navigator.pushReplacement(context,
                        MaterialPageRoute(
                         builder:
-                         (context)=> Homepage( )));
+                         (context)=> Homepage(username: name, )));
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Please Enter Your First Name')),

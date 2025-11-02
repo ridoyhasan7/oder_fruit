@@ -1,104 +1,97 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/material.dart';
-import 'package:fruit_salad_app/widgets/favoriteButton.dart';
-
-
- List <AllProduct> basketList = [];
-
-  List <AllProduct> favlist= [];
-
-class AllProduct {
-  final String name ;
-  final String image;
-  final String price ;
-  bool isFavorite;
-
-  AllProduct({required this.name, required this.image, required this.price, this.isFavorite = false});
-
-}
-
-List <AllProduct> allProducts = [
-  AllProduct(name: "Honey lime combo", image: "assets/images/Honey_Lime.png", price: "800 TK"),
-  AllProduct(name: "Berry mango combo", image: "assets/images/Glowing_Berry.png", price: "800 TK"),
-  AllProduct(name: "Quinoa fruit salad", image: "assets/images/breakfast_quinoa.png", price: "800 TK"),
-  AllProduct(name: "Tropical fruit salad", image: "assets/images/Best_Ever.png", price: "800 TK"),
-  AllProduct(name: "Melon fruit salad", image: "assets/images/BerryWorld.png", price: "800 TK"),
-];
-
-
+import 'package:fruit_salad_app/Providers/allProduct_provider.dart';
+import 'package:fruit_salad_app/data_model.dart';
+import 'package:fruit_salad_app/detailsPage.dart';
+import 'package:provider/provider.dart';
 
 class Alliteams extends StatelessWidget {
 
-   int index;
-  final String name;
-  final String image;
-  final String price;
+  final AllProduct product ;
 
-   Alliteams({
-    super.key,
-    required this.name,
-    required this.image,
-    required this.price,
-    required this.index,
-  });
+
+   Alliteams({super.key, required this.product,});
 
    List <Color> colors =[Color(0xffFFFAEB), Color(0xffFEF0F0),Color(0xffF1EFF6)];
 
   @override
   Widget build(BuildContext context) {
 
-    return Stack(children: [
-       Card(
-          child: Container(
-           width: 150,
-          padding: EdgeInsets.only(top: 15,left: 10,right: 10,bottom: 5),
+    return Consumer<ProductProvider>(
+      builder: (context, productprovider, child) {
+        
+      return InkWell(
+      
+        onTap: () => Navigator.push(
+          context,
+           MaterialPageRoute(
+            builder: (context)=> DetailsPage(product: product,))),
+      
+      
+        child: Stack(children: [
+           Card(
+              child: Container(
 
-          color: colors[index % colors.length],  //All Iteam Product COlor
-          child: Column(
-           children: [
-             Image.asset(image),
-             Spacer(),
-             Text(
-               name,                 //All Iteam Product Name
-             style: TextStyle(
-               fontWeight: FontWeight.bold
-             ),),
-             Spacer(),
-             Row(
-               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+               width: 150,
+              padding: EdgeInsets.only(top: 15,left: 10,right: 10,bottom: 5),
+        
+             // color: colors[index % colors.length],  //All Iteam Product COlor
+              child: Column(
                children: [
+                 Image.asset(product.image),
+                 Spacer(),
                  Text(
-                   price,              //All Iteam Product Price
+                   product.name,                 //All Iteam Product Name
                  style: TextStyle(
                    fontWeight: FontWeight.bold
-                   ),),
-                 IconButton(
-                  
-                  onPressed: (){
-                        basketList.add(allProducts[index]);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('${allProducts[index].name} Added in Basket '))
-                        );
-                       },
-                   icon: Icon(Icons.add),
-                       color: Color(0xffF08626),
-                     iconSize: 25,style: ButtonStyle(
-                       backgroundColor: WidgetStatePropertyAll(Color(0xffFFF2E7)))
-                       )
+                 ),),
+                 Spacer(),
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                   children: [
+                     Text(
+                       product.price.toString(),              //All Iteam Product Price
+                     style: TextStyle(
+                       fontWeight: FontWeight.bold
+                       ),),
+                     IconButton(
+                      
+                      onPressed: (){
+                            productprovider.addToCart(product);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('${product.name} Added in Basket '))
+                            );
+                           },
+                       icon: Icon(Icons.add),
+                           color: Color(0xffF08626),
+                         iconSize: 25,style: ButtonStyle(
+                           backgroundColor: WidgetStatePropertyAll(Color(0xffFFF2E7)))
+                           )
+                   ],
+                 )
                ],
-             )
-           ],
-                     ),
-                   ),
-        ),
-        Positioned(
-          right: 5,
-          child:Favoritebutton(onPressed: (){
-            Favoritebutton.
-          },)
-        )
-    ]);
+                         ),
+                       ),
+            ),
+            Positioned(
+              right: 5,
+              child:IconButton(onPressed: (){
+                productprovider.toggleFavorite(product);
+              },
+               icon: Icon(
+                productprovider.isFavorite(product)
+                ? Icons.favorite
+                : Icons.favorite_border,
+                color: Color(0xffFFA451),
+               )
+              
+              )
+              ),
+        ]),
+      );
+      },
+    );
   }
 }
 
